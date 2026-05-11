@@ -10,8 +10,8 @@ import {
   type ThemeTogglerProps as ThemeTogglerPrimitiveProps,
   type ThemeSelection,
   type Resolved,
-} from '@/components/animate-ui/primitives/effects/theme-toggler';
-import { buttonVariants } from '@/components/animate-ui/components/buttons/icon';
+} from '@/components/motion/theme-toggle-logic';
+import { buttonVariants } from '@/components/motion/icon-button';
 import { cn } from '@/lib/utils';
 
 const getIcon = (
@@ -56,6 +56,11 @@ function ThemeTogglerButton({
   ...props
 }: ThemeTogglerButtonProps) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <ThemeTogglerPrimitive
@@ -68,15 +73,21 @@ function ThemeTogglerButton({
       {({ effective, resolved, toggleTheme }) => (
         <button
           data-slot="theme-toggler-button"
+          type="button"
           className={cn(buttonVariants({ variant, size, className }))}
           onClick={(e) => {
             onClick?.(e);
             toggleTheme(getNextTheme(effective, modes));
           }}
           suppressHydrationWarning
+          aria-busy={!mounted}
           {...props}
         >
-          {getIcon(effective, resolved, modes)}
+          {mounted ? (
+            getIcon(effective, resolved, modes)
+          ) : (
+            <span className="size-6 shrink-0" aria-hidden />
+          )}
         </button>
       )}
     </ThemeTogglerPrimitive>

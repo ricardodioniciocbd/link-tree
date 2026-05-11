@@ -1,13 +1,13 @@
 import ProfileHeader from "@/components/sections/ProfileHeader";
 import SocialLinks from "@/components/sections/SocialLinks";
-import { ThemeTogglerButton } from "@/components/animate-ui/components/buttons/theme-toggler";
+import { ThemeTogglerButton } from "@/components/ui/ThemeTogglerButton";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[url('/img/kai.webp')] bg-cover bg-top text-black transition-colors duration-500 dark:text-white">
       <div className="absolute inset-0 bg-white/55 backdrop-blur-[20px] transition-colors duration-500 dark:bg-slate-950/75" />
 
-      <div className="fixed right-4 top-4 z-20">
+      <div className="fixed right-4 top-4 z-20 ">
         <ThemeTogglerButton
           aria-label="Cambiar entre modo claro y modo oscuro"
           className="rounded-full border-2 border-black bg-white/80 text-black shadow-[3px_3px_0_0_black] backdrop-blur-md hover:bg-white dark:border-white/70 dark:bg-black/60 dark:text-white dark:shadow-[3px_3px_0_0_rgba(255,255,255,0.45)] dark:hover:bg-zinc-900"
